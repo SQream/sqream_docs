@@ -52,7 +52,7 @@ Flag List
      - boolean
      - ``FALSE``
    * - ``binSizes`` 
-     - SUPERUSER
+     - Anyone
      - Session
      - Sets the custom bin size in the cache to enable high granularity bin control.
      - string
@@ -63,7 +63,7 @@ Flag List
 	   ``1342177280,1610612736,1879048192,2147483648,2415919104,``
 	   ``2684354560,2952790016,3221225472``
    * - ``blockNewVarcharObjects`` 
-     - SUPERUSER
+     - Anyone
      - Session
      - Disables the creation of new tables, views, external tables containing Varchar columns, and the creation of user-defined functions with Varchar arguments or a Varchar return value.
      - boolean
@@ -111,13 +111,13 @@ Flag List
      - bigint
      - ``16``
    * - ``checkCudaMemory`` 
-     - SUPERUSER
+     - Anyone
      - Session
      - Sets the pad device memory allocations with safety buffers to catch out-of-bounds writes.
      - boolean
      - ``FALSE``
    * - ``compilerGetsOnlyUFs`` 
-     - SUPERUSER
+     - Anyone
      - Session
      - Sets the runtime to pass only utility functions names to the compiler.
      - boolean
@@ -129,7 +129,7 @@ Flag List
      - Integer
      - ``30``
    * - ``copyToRestrictUtf8`` 
-     - SUPERUSER
+     - Anyone
      - Session
      - Sets the custom bin size in the cache to enable high granularity bin control.
      - boolean
@@ -141,37 +141,37 @@ Flag List
      - uint
      - ``100000``
    * - ``cudaMemcpyMaxSizeBytes`` 
-     - SUPERUSER
+     - Anyone
      - Session
      - Sets the chunk size for copying from CPU to GPU. If set to 0, do not divide.
      - uint
      - ``0``
    * - ``CudaMemcpySynchronous`` 
-     - SUPERUSER
+     - Anyone
      - Session
      - Indicates if copying from/to GPU is synchronous.
      - boolean
      - ``FALSE`` 	 
    * - ``defaultGracefulShutdownTimeoutMinutes``
-     - SUPERUSER
+     - Anyone
      - Session
      - Used for setting the amount of time to pass before SQream performs a graceful server shutdown. Allowed values - 1-4000000000. Related flags: ``is_healer_on`` and ``healer_max_inactivity_hours``
      - bigint
      - ``5``
    * - ``developerMode`` 
-     - SUPERUSER
+     - Anyone
      - Session
      - Enables modifying R&D flags.
      - boolean
      - ``FALSE`` 
    * - ``enableDeviceDebugMessages`` 
-     - SUPERUSER
+     - Anyone
      - Session
      - Checks for CUDA errors after producing each chunk.
      - boolean
      - ``FALSE``
    * - ``enableNvprofMarkers`` 
-     - SUPERUSER
+     - Anyone
      - Session
      - Activates the Nvidia profiler (nvprof) markers.
      - boolean
@@ -189,19 +189,19 @@ Flag List
      - boolean
      - ``FALSE``
    * - ``gatherMemStat`` 
-     - SUPERUSER
+     - Anyone
      - Session
      - Monitors all pinned allocations and all **memcopies** to/from device, and prints a report of pinned allocations that were not memcopied to/from the device using the ``dump_pinned_misses`` utility function.
      - boolean
      - ``FALSE`` 
    * - ``increaseChunkSizeBeforeReduce`` 
-     - SUPERUSER
+     - Anyone
      - Session
      - Increases the chunk size to reduce query speed.
      - boolean
      - ``FALSE``
    * - ``increaseMemFactors`` 
-     - SUPERUSER
+     - Anyone
      - Session
      - Adds rechunker before expensive chunk producer.
      - boolean
@@ -249,7 +249,7 @@ Flag List
      - int
      - ``8``
    * - ``leveldbWriteBufferSize``
-     - SUPERUSER
+     - Anyone
      - Session
      - Sets the buffer size.
      - uint
@@ -261,25 +261,25 @@ Flag List
      - uint
      - ``120``
    * - ``memoryResetTriggerMB`` 
-     - SUPERUSER
+     - Anyone
      - Session
      - Sets the size of memory used during a query to trigger aborting the server.
      - uint
      - ``0``
    * - ``mtRead`` 
-     - SUPERUSER
+     - Anyone
      - Session
      - Splits large reads to multiple smaller ones and executes them concurrently.
      - boolean
      - ``FALSE``
    * - ``mtReadWorkers`` 
-     - SUPERUSER
+     - Anyone
      - Session
      - Sets the number of workers to handle smaller concurrent reads.
      - uint
      - ``30``
    * - ``orcImplicitCasts`` 
-     - SUPERUSER
+     - Anyone
      - Session
      - Sets the implicit cast in orc files, such as **int** to **tinyint** and vice versa.
      - boolean
@@ -291,7 +291,7 @@ Flag List
      - boolean
      - ``FALSE``
    * - ``QueryTimeoutMinutes``
-     - Anyone
+     - SUPERUSER
      - Session
      - Terminates queries that have exceeded a predefined execution time limit, ranging from ``1`` to ``4,320`` minutes (72 hours).
      - integer
@@ -309,13 +309,13 @@ Flag List
      - uint
      - ``8``
    * - ``statementLockTimeout`` 
-     - SUPERUSER
+     - Anyone
      - Session
      - Sets the timeout (seconds) for acquiring object locks before executing statements.
      - uint
      - ``3``
    * - ``useLegacyDecimalLiterals`` 
-     - SUPERUSER
+     - Anyone
      - Session
      - Interprets decimal literals as **Double** instead of **Numeric**. Used to preserve legacy behavior in existing customers.
      - boolean
@@ -325,19 +325,19 @@ Flag List
 	 
 	 
    * - ``cpuReduceHashtableSize``
-     - SUPERUSER
+     - Anyone
      - Session
      - Sets the hash table size of the CpuReduce.
      - uint
      - ``10000``
    * - ``maxPinnedPercentageOfTotalRAM``
-     - SUPERUSER
+     - Anyone
      - Session
      - Sets the maximum percentage CPU RAM that pinned memory can use.
      - uint
      - ``70``
    * - ``queueTimeoutMinutes``
-     - Anyone
+     - SUPERUSER
      - Session 
      - Terminates queries that have exceeded a predefined time limit in the queue.
      - integer
