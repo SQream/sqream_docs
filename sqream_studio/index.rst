@@ -4,7 +4,8 @@
 Acceleration Studio
 ********************************
 
-The SQreamDB Acceleration Studio 5.16.0 is a web-based client for use with SQreamDB. Studio provides users with all functionality available from the command line in an intuitive and easy-to-use format. This includes running statements, managing roles and permissions, and managing SQreamDB clusters.
+The SQreamDB Acceleration Studio 6.0.2 is a web-based client for use with SQreamDB. Studio provides users with all functionality available from the command line in an intuitive and easy-to-use format. This includes running statements, managing roles and permissions, and managing SQreamDB clusters.
+Note - starting v6.0.0 the nodeJS version is upgraded to version 24. V5.16.0 still uses nodeJS v18.
 
 .. toctree::
    :maxdepth: 1
