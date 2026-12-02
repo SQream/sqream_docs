@@ -16,22 +16,17 @@ SQreamDB SQL Java-based CLI allows SQL statements to be executed interactively o
 Before You Begin
 ================
 
-* It is essential that Java 8 installed.
+* Java 17 must be installed.
 
 * Download the latest CLI from the :ref:`Client Driver Downloads page <client_drivers>`
 
-* It is essential you have the Java home path configured in your ``sqream`` file:
-
-  #. Open the ``sqream`` file using any text editor.
-
-  #. Set the default path ``/usr/lib/jvm/jdk-8.0.0/bin/java`` to the local Java 8 path on your machine:
+* The ``sqream`` script runs the CLI with the ``java`` command found on your ``PATH``. If that is not Java 17, set the path to Java 17 in the ``/etc/sqream/jdbc-console.conf`` file. The ``sqream`` script reads this file when it exists:
 
   .. code-block:: none
 
-	if [[ "$@" =~ "access-token" ]]; then
-	   JAVA_CMD="/usr/lib/jvm/jdk-8.0.0/bin/java"
-	else
-	   JAVA_CMD="/usr/lib/jvm/java-1.8.0/bin/java"
+	JAVA_CMD="/usr/lib/jvm/jdk-17.0.8/bin/java"
+
+  Replace ``/usr/lib/jvm/jdk-17.0.8/bin/java`` with the Java 17 path on your machine.
 
 Using SQreamDB SQL
 ==================
