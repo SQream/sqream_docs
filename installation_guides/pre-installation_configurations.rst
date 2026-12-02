@@ -647,6 +647,7 @@ The current recommendation is for CUDA 12.9.1.
 .. note:: **NVIDIA V100 GPUs**
 
    * For V100 GPUs, prefer CUDA 12.6.1 or 12.3.2 and the matching SQreamDB package. These packages include native code for the V100. The CUDA 12.9.1 package does not: it runs on the V100 by compiling its GPU code at runtime, which adds a delay when SQreamDB starts.
+   * Although it is slower to start on V100 GPUs, the CUDA 12.9.1 package supports advanced features, such as Python modules, that are not supported with CUDA 12.6.1 or earlier.
    * Do not use CUDA 13.0 with V100 GPUs. NVIDIA removed support for V100 (Volta) GPUs from the CUDA 13 libraries.
    * Install the proprietary driver (``nvidia-driver:latest-dkms``), not the open kernel module flavor (``nvidia-driver:open-dkms``). NVIDIA's open kernel modules support only Turing and later GPUs.
 
@@ -705,8 +706,22 @@ Installing the CUDA driver from the Repository is the recommended installation m
 	  
 	     wget https://developer.download.nvidia.com/compute/cuda/12.9.1/local_installers/cuda-repo-rhel9-12-9-local-12.9.1_575.57.08-1.x86_64.rpm
 		 sudo rpm -i cuda-repo-rhel9-12-9-local-12.9.1_575.57.08-1.x86_64.rpm
-	  
-    * Then run (for either version):
+
+    * **RHEL8.9/10 - CUDA 13.0 repository ( INTEL ) installation ( not for V100 GPUs ):**
+
+	  .. code-block:: console
+
+		 wget https://developer.download.nvidia.com/compute/cuda/13.0.0/local_installers/cuda-repo-rhel8-13-0-local-13.0.0_580.65.06-1.x86_64.rpm
+		 sudo dnf localinstall cuda-repo-rhel8-13-0-local-13.0.0_580.65.06-1.x86_64.rpm
+
+    * **RHEL9.5/6 - CUDA 13.0 repository ( INTEL ) installation ( not for V100 GPUs ):**
+
+	  .. code-block:: console
+
+		 wget https://developer.download.nvidia.com/compute/cuda/13.0.0/local_installers/cuda-repo-rhel9-13-0-local-13.0.0_580.65.06-1.x86_64.rpm
+		 sudo rpm -i cuda-repo-rhel9-13-0-local-13.0.0_580.65.06-1.x86_64.rpm
+
+    * Then run (for any version):
 	  
 	  .. code-block:: console
 	  
