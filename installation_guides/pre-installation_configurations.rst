@@ -560,8 +560,6 @@ Installing the NVIDIA CUDA Driver
 
 After configuring your operating system, you must install the NVIDIA CUDA driver.
 
-.. note:: SQreamDB requires only CUDA driver, and does not require CUDA toolkit to be installed
-
 
 .. warning:: If your Linux GUI runs on the server, it must be stopped before installing the CUDA drivers.
 
