@@ -46,7 +46,7 @@ If a CUDA repository is installed, you should see output similar to:
 
 .. code-block:: console
 
-   cuda-repo-rhel8-12-3-local-12.3.2_545.23.08-1.x86_64
+   cuda-repo-rhel8-12-9-local-12.9.1_575.57.08-1.x86_64
 
 Handling Missing CUDA Repository
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -123,16 +123,16 @@ Install the CUDA Toolkit that matches your driver version.
 
 .. code-block:: console
 
-   sudo dnf install cuda-toolkit-12-3
+   sudo dnf install cuda-toolkit-12-9
 
 .. warning::
 
-   If your CUDA driver version is different (for example **12.9**),
+   If your CUDA driver version is different (for example **12.6**),
    you must install the **matching toolkit**:
 
    .. code-block:: console
 
-      sudo dnf install cuda-toolkit-12-9
+      sudo dnf install cuda-toolkit-12-6
 
 Installing CUDA Toolkit via Runfile ( if repository installation is not possible )
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -141,13 +141,13 @@ Installing CUDA Toolkit via Runfile ( if repository installation is not possible
 
    .. code-block:: console
 
-      wget https://developer.download.nvidia.com/compute/cuda/12.3.2/local_installers/cuda_12.3.2_545.23.08_linux.run
+      wget https://developer.download.nvidia.com/compute/cuda/12.9.1/local_installers/cuda_12.9.1_575.57.08_linux.run
 
 2. Install the toolkit only:
 
    .. code-block:: console
 
-      sudo sh cuda_12.3.2_545.23.08_linux.run \
+      sudo sh cuda_12.9.1_575.57.08_linux.run \
         --silent \
         --toolkit \
         --no-man-page \
@@ -160,9 +160,9 @@ Add CUDA library paths to the dynamic linker configuration:
 
 .. code-block:: console
 
-   sudo tee /etc/ld.so.conf.d/cuda-12-3.conf > /dev/null << 'EOF'
-   /usr/local/cuda-12.3/lib64
-   /usr/local/cuda-12.3/targets/x86_64-linux/lib
+   sudo tee /etc/ld.so.conf.d/cuda-12-9.conf > /dev/null << 'EOF'
+   /usr/local/cuda-12.9/lib64
+   /usr/local/cuda-12.9/targets/x86_64-linux/lib
    EOF
 
 Reload the dynamic linker configuration:
@@ -212,7 +212,7 @@ Verification
 After completing all steps:
 
 * CUDA is installed and detected
-* CUDA toolkit version matches **12.3.2**
+* CUDA toolkit version matches **12.9.1**
 * CUDA libraries are visible to the dynamic linker
 * Python 3.11 is installed
 * CuPy is installed successfully

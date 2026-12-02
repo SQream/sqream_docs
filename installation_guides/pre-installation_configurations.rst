@@ -287,18 +287,20 @@ Installing NodeJS
 
 NodeJS is necessary only when the UI runs on the same server as SqreamDB. If not, you can skip this step.
 
+SQream Studio requires NodeJS 24.22.1 or later.
+
 1. Download the NodeJS source code tarball file from the following URL into the ``/home/sqream`` directory:
 
    .. code-block:: console
 
-      wget https://nodejs.org/dist/v16.20.0/node-v16.20.0-linux-x64.tar.xz
-      tar -xf node-v16.20.0-linux-x64.tar.xz
+      wget https://nodejs.org/dist/v24.22.1/node-v24.22.1-linux-x64.tar.xz
+      tar -xf node-v24.22.1-linux-x64.tar.xz
 	  
-2. Move the node-v16.20.0-linux-x64 file to the */usr/local* directory.
+2. Move the node-v24.22.1-linux-x64 file to the */usr/local* directory.
 
    .. code-block:: console
 
-      sudo mv  node-v16.20.0-linux-x64 /usr/local  
+      sudo mv  node-v24.22.1-linux-x64 /usr/local  
 	  
 3. Navigate to the ``/usr/bin/`` directory:
 
@@ -306,23 +308,23 @@ NodeJS is necessary only when the UI runs on the same server as SqreamDB. If not
 
       cd /usr/bin 
 	  
-4. Create a symbolic link to the ``/local/node-v16.20.0-linux-x64/bin/node node`` directory:
+4. Create a symbolic link to the ``/local/node-v24.22.1-linux-x64/bin/node node`` directory:
 
    .. code-block:: console
 
-      sudo ln -s ../local/node-v16.20.0-linux-x64//bin/node node
+      sudo ln -s ../local/node-v24.22.1-linux-x64//bin/node node
 	  
-5. Create a symbolic link to the ``/local/node-v16.20.0-linux-x64/bin/npm npm`` directory:
+5. Create a symbolic link to the ``/local/node-v24.22.1-linux-x64/bin/npm npm`` directory:
 
    .. code-block:: console
 
-      sudo ln -s ../local/node-v16.20.0-linux-x64/bin/npm npm 
+      sudo ln -s ../local/node-v24.22.1-linux-x64/bin/npm npm 
 	  
-6. Create a symbolic link to the ``/local/node-v16.20.0-linux-x64/bin/npx npx`` directory:
+6. Create a symbolic link to the ``/local/node-v24.22.1-linux-x64/bin/npx npx`` directory:
 
    .. code-block:: console
 
-      sudo ln -s ../local/node-v16.20.0-linux-x64/bin/npx npx	  
+      sudo ln -s ../local/node-v24.22.1-linux-x64/bin/npx npx	  
 	  
 7. Install the ``pm2`` process management:
 
@@ -330,7 +332,7 @@ NodeJS is necessary only when the UI runs on the same server as SqreamDB. If not
    
       sudo npm install pm2 -g
       cd /usr/bin
-      sudo ln -s ../local/node-v16.20.0-linux-x64/bin/pm2 pm2
+      sudo ln -s ../local/node-v24.22.1-linux-x64/bin/pm2 pm2
   
 8. If installing the ``pm2`` process management fails, install it offline:	 
   
@@ -344,18 +346,18 @@ NodeJS is necessary only when the UI runs on the same server as SqreamDB. If not
 
      .. code-block:: console
 
-        cd /usr/local/node-v16.20.0-linux-x64/lib/node_modules
+        cd /usr/local/node-v24.22.1-linux-x64/lib/node_modules
         tar -czvf pm2_x86.tar.gz pm2
 		
   c. Copy the ``pm2_x86.tar.gz`` file to a server without access to the internet and extract it.
   
     ::
   
-  d. Move the ``pm2`` folder to the ``/usr/local/node-v16.20.0-linux-x64/lib/node_modules`` directory:
+  d. Move the ``pm2`` folder to the ``/usr/local/node-v24.22.1-linux-x64/lib/node_modules`` directory:
 
      .. code-block:: console
 
-        sudo mv pm2 /usr/local/node-v16.20.0-linux-x64/lib/node_modules
+        sudo mv pm2 /usr/local/node-v24.22.1-linux-x64/lib/node_modules
 
   e. Navigate back to the ``/usr/bin`` directory:
 
@@ -367,7 +369,7 @@ NodeJS is necessary only when the UI runs on the same server as SqreamDB. If not
 
      .. code-block:: console
 
-        sudo ln -s /usr/local/node-v16.20.0-linux-x64/lib/node_modules/pm2/bin/pm2 pm2
+        sudo ln -s /usr/local/node-v24.22.1-linux-x64/lib/node_modules/pm2/bin/pm2 pm2
 
   g. Verify that installation was successful without using ``sudo``:
 
@@ -640,13 +642,33 @@ Disable Nouveau, which is the default operating system driver.
 Installing the CUDA Driver
 --------------------------
   
-The current recommendation is for CUDA 12.6.1.
+The current recommendation is for CUDA 12.9.1.
+
+.. note:: **NVIDIA V100 GPUs**
+
+   * For V100 GPUs, prefer CUDA 12.6.1 or 12.3.2 and the matching SQreamDB package. These packages include native code for the V100. The CUDA 12.9.1 package does not: it runs on the V100 by compiling its GPU code at runtime, which adds a delay when SQreamDB starts.
+   * Do not use CUDA 13.0 with V100 GPUs. NVIDIA removed support for V100 (Volta) GPUs from the CUDA 13 libraries.
+   * Install the proprietary driver (``nvidia-driver:latest-dkms``), not the open kernel module flavor (``nvidia-driver:open-dkms``). NVIDIA's open kernel modules support only Turing and later GPUs.
+
+   To install CUDA 12.6.1, use these repository packages in step 3 of :ref:`installing_cuda_from_repository` below:
+
+   .. code-block:: console
+
+      # RHEL 8
+      wget https://developer.download.nvidia.com/compute/cuda/12.6.1/local_installers/cuda-repo-rhel8-12-6-local-12.6.1_560.35.03-1.x86_64.rpm
+      sudo dnf localinstall cuda-repo-rhel8-12-6-local-12.6.1_560.35.03-1.x86_64.rpm
+
+      # RHEL 9
+      wget https://developer.download.nvidia.com/compute/cuda/12.6.1/local_installers/cuda-repo-rhel9-12-6-local-12.6.1_560.35.03-1.x86_64.rpm
+      sudo rpm -i cuda-repo-rhel9-12-6-local-12.6.1_560.35.03-1.x86_64.rpm
   
 .. contents:: 
    :local:
    :depth: 1
   
 For questions related to which driver to install, contact `SqreamDB support <https://sqream.atlassian.net/servicedesk/customer/portal/2/group/8/create/26>`_.
+
+.. _installing_cuda_from_repository:
 
 Installing the CUDA Driver from the Repository
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -670,19 +692,19 @@ Installing the CUDA driver from the Repository is the recommended installation m
 3. Download and install the required local repository:
 		 
 
-    * **RHEL8.9/10 - CUDA 12.6.1 repository ( INTEL ) installation ( Required for H/L Series GPU models ):**
+    * **RHEL8.9/10 - CUDA 12.9.1 repository ( INTEL ) installation ( Required for H/L Series GPU models ):**
 
 	  .. code-block:: console
 	  
-		 wget https://developer.download.nvidia.com/compute/cuda/12.6.1/local_installers/cuda-repo-rhel8-12-6-local-12.6.1_560.35.03-1.x86_64.rpm
-		 sudo dnf localinstall cuda-repo-rhel8-12-6-local-12.6.1_560.35.03-1.x86_64.rpm
+		 wget https://developer.download.nvidia.com/compute/cuda/12.9.1/local_installers/cuda-repo-rhel8-12-9-local-12.9.1_575.57.08-1.x86_64.rpm
+		 sudo dnf localinstall cuda-repo-rhel8-12-9-local-12.9.1_575.57.08-1.x86_64.rpm
 		 
-    * **RHEL9.5/6 - CUDA 12.6.1 repository ( INTEL ) installation ( Required for H/L Series GPU models ):**
+    * **RHEL9.5/6 - CUDA 12.9.1 repository ( INTEL ) installation ( Required for H/L Series GPU models ):**
 	
 	  .. code-block:: console
 	  
-	     wget https://developer.download.nvidia.com/compute/cuda/12.6.1/local_installers/cuda-repo-rhel9-12-6-local-12.6.1_560.35.03-1.x86_64.rpm
-		 sudo rpm -i cuda-repo-rhel9-12-6-local-12.6.1_560.35.03-1.x86_64.rpm
+	     wget https://developer.download.nvidia.com/compute/cuda/12.9.1/local_installers/cuda-repo-rhel9-12-9-local-12.9.1_575.57.08-1.x86_64.rpm
+		 sudo rpm -i cuda-repo-rhel9-12-9-local-12.9.1_575.57.08-1.x86_64.rpm
 	  
     * Then run (for either version):
 	  
