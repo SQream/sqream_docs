@@ -206,6 +206,12 @@ Flag List
      - Adds rechunker before expensive chunk producer.
      - boolean
      - ``TRUE``
+   * - ``inListAcrossJoins``
+     - Anyone
+     - Session
+     - Copies an ``IN`` list on several columns across the inner join equalities on them, so that it also filters the other side of the join: whole below a window function or ``GROUP BY`` keyed on those columns, otherwise as metadata filters that skip chunks.
+     - boolean
+     - ``TRUE``
    * - ``inListJoinMaxMetadataFilters``
      - Anyone
      - Session

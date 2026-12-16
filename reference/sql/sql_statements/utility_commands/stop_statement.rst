@@ -34,9 +34,13 @@ Parameters
 Notes
 =====
 
-Once the caller is permitted to stop the statement, this utility succeeds even if the statement
-does not exist, or has already stopped. It fails only when the caller is neither a superuser nor
-the role that ran the statement.
+This utility fails when the caller is neither a superuser nor the role that ran the statement, and
+when no running or queued statement has the given ID. A statement that has finished, failed,
+or already been stopped no longer counts as running, so stopping it returns an error:
+
+.. code-block:: console
+
+   stop_statement could not find a statement with id 2484923
 
 A statement cannot stop itself.
 

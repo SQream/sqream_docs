@@ -142,6 +142,17 @@ columns. It prunes most when the table is clustered on the column the list filte
 See :ref:`accelerating_filtered_statements` and
 :ref:`skipChunksUsingDictColumn<skip_chunks_using_dict_column>`.
 
+Lists across inner joins
+------------------------
+
+A multi-column list on one side of an inner join, such as ``(a.k, a.w) IN (...)`` over
+``a JOIN s ON a.k = s.k AND a.w = s.w``, also applies to the matching columns of the other side, and
+the compiler copies it there. Below a window function or a ``GROUP BY`` keyed on those columns the
+copy is the whole list, so the window or aggregation works only on the listed keys' rows; elsewhere
+only the list's metadata filters are copied, to skip chunks. A list on a single column is already
+copied to every column equal to it. The copy is controlled by
+:ref:`inListAcrossJoins<in_list_across_joins>`.
+
 When the rewrites do not apply
 ==============================
 
@@ -210,6 +221,9 @@ Configuration flags
    * - :ref:`inListRangeMissingMultiplier<in_list_range_missing_multiplier>`
      - ``2``
      - The missing values of a range, against ``inListJoinThreshold``
+   * - :ref:`inListAcrossJoins<in_list_across_joins>`
+     - ``true``
+     - Whether a multi-column list is copied across inner joins to the other side
 
 Each flag may be set for the session:
 
@@ -235,7 +249,7 @@ Raising ``inListJoinMaxMetadataFilters`` keeps exact per-value pruning for longe
 binary search per chunk. Lowering it moves to the cheaper range form sooner, which prunes less but
 costs less per chunk.
 
-Setting a flag to ``0`` turns its mechanism off, which is the quickest way to find out whether
+Setting a flag to ``0``, or ``inListAcrossJoins`` to ``false``, turns its mechanism off, which is the quickest way to find out whether
 that mechanism is responsible for a regression:
 
 .. list-table::
@@ -252,6 +266,8 @@ that mechanism is responsible for a regression:
      - No range form, so lists stay lists or become joins
    * - ``SET inListRangeMissingMultiplier = 0``
      - Lifts the cap on missing values, leaving only ``inListRangeMaxMissingPercent``
+   * - ``SET inListAcrossJoins = false``
+     - No copy of multi-column lists across inner joins
 
 See also
 ========
